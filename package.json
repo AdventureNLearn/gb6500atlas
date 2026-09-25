@@ -1,5 +1,6 @@
 {
-  "name": "app-builder-workspace",
+  "name": "gb6500atlas",
+  "description": "Public demonstration and research atlas of the Global 6500. Open source for community development. All use cases welcome.",
   "private": true,
   "sideEffects": false,
   "type": "module",

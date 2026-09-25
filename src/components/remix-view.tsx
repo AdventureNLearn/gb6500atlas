@@ -8,7 +8,7 @@ export function RemixView({ onResearch }: { onResearch: (id: "escobar" | "cullen
           <p className="font-condensed text-sm tracking-widest">🐸 AMERICA FIRST BITCHES 🐸</p>
           <h1 className="mt-2 text-2xl font-semibold">Remix this atlas and keep building it</h1>
           <p className="mt-2 text-sm leading-relaxed">
-            Copy the app, then add your own information the same way the cards already work. A sentence without a source does not get a green chip.
+            Copy the app, then add your own information the same way the cards already work. This project is open source for community development. All use cases are welcome. A sentence without a source does not get a green chip.
           </p>
         </header>
 

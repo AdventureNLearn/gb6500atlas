@@ -194,7 +194,7 @@ export function AtlasApp({ initialRoom = "aft" }: { initialRoom?: Room }) {
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-bg text-ink">
       <header className="flex items-baseline justify-between gap-3 bg-teal px-4 py-3 text-card">
-        <p className="font-condensed text-xs tracking-widest">OPS-ONLY ATLAS</p>
+        <p className="font-condensed text-xs tracking-widest">PUBLIC RESEARCH</p>
         <p className="font-condensed text-xs tracking-widest">NOT A BLUEPRINT</p>
       </header>
       <nav className="flex gap-2 overflow-x-auto border-b border-line bg-bone px-3 py-2" aria-label="Rooms">
@@ -332,10 +332,13 @@ function Enter({ onOpen, onRemix }: { onOpen: () => void; onRemix: () => void })
     <main className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col gap-4 overflow-y-auto px-4 py-5">
       <div className="rounded-xl border border-line bg-card p-4">
         <div className="flex flex-wrap gap-2">
-          <Chip neutral="OPS-ONLY" />
-          <Chip neutral="FIRST SLICE" />
+          <Chip neutral="PUBLIC RESEARCH" />
+          <Chip neutral="OPEN SOURCE" />
         </div>
         <h1 className="mt-3 text-2xl font-semibold">Global 6500 conversion atlas</h1>
+        <p className="mt-2 leading-relaxed text-slate">
+          Public demonstration and research project. Open source for community development. All use cases are welcome.
+        </p>
         <p className="mt-2 leading-relaxed text-slate">
           Stock shell, lofted to the published length, span, and tail height. Phases walk the hangar, power, cabin, cousins, and named sites. Research keeps posted claims next to the registry. Remix explains how to add your own sources.
         </p>
