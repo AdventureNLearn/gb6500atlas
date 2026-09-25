@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow/700.css";
+@import "@fontsource/barlow-condensed/600.css";
+
+@theme {
+  --color-bg: #efeae0;
+  --color-card: #fffcf6;
+  --color-bone: #e7e1d4;
+  --color-ink: #1b2430;
+  --color-slate: #3a4652;
+  --color-line: #c8cfd4;
+  --color-teal: #1f4e5f;
+  --color-rec: #1e4d3a;
+  --color-warn: #6b4f2a;
+  --color-wash: #d7e4e8;
+  --font-sans: "Barlow", "Segoe UI", sans-serif;
+  --font-condensed: "Barlow Condensed", "Barlow", sans-serif;
+  --radius-xl: 0.75rem;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+}
+
+.explode {
+  width: 100%;
+  height: 2.75rem;
+  accent-color: var(--color-teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

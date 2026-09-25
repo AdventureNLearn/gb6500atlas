@@ -1,0 +1,126 @@
+{
+  "hull": {
+    "title": "Shell",
+    "honesty": "we-have-a-record",
+    "label": "ON RECORD",
+    "body": "The outside shape uses the published size: 99 ft 5 in long, 94 ft across the wings, 25 ft 6 in to the top of the tail. Cabin width and height are 7 ft 11 in by 6 ft 2 in. The smooth shape is a study model, not the factory drawing.",
+    "source": "Bombardier Global 6500 brochure, May 2025",
+    "href": "https://bombardier.com/sites/default/files/2025-05/Global-6500-brochure-May2025.pdf"
+  },
+  "wing": {
+    "title": "Wing",
+    "honesty": "we-have-a-record",
+    "label": "ON RECORD",
+    "body": "The span, 94 ft, is published. Sweep, flap marks, and the upturned tips are drawn so the wing reads. They are not the factory wing drawing.",
+    "source": "Bombardier Global 6500 brochure, May 2025",
+    "href": "https://bombardier.com/sites/default/files/2025-05/Global-6500-brochure-May2025.pdf"
+  },
+  "tail": {
+    "title": "T-tail",
+    "honesty": "we-have-a-record",
+    "label": "ON RECORD",
+    "body": "25 ft 6 in is the published height of the airplane. The fin and the top tail are simple shapes, not a structural drawing.",
+    "source": "Bombardier Global 6500 brochure, May 2025",
+    "href": "https://bombardier.com/sites/default/files/2025-05/Global-6500-brochure-May2025.pdf"
+  },
+  "engine": {
+    "title": "Engines",
+    "honesty": "we-have-a-record",
+    "label": "ON RECORD",
+    "body": "Two Rolls-Royce Pearl 15 engines, on the rear fuselage. Not on the wings. The shapes are blocks, not a cutaway.",
+    "source": "Bombardier Global 6500 brochure, May 2025",
+    "href": "https://bombardier.com/sites/default/files/2025-05/Global-6500-brochure-May2025.pdf"
+  },
+  "deck": {
+    "title": "Cockpit",
+    "honesty": "we-have-a-record",
+    "label": "ON RECORD",
+    "body": "The published cabin length, 43 ft 3 in, starts at the wall behind the pilots and does not include the baggage bay. That wall’s exact distance from the nose is not in the brochure, so the cockpit block is only in the right neighborhood.",
+    "source": "Bombardier Global 6500 brochure, May 2025",
+    "href": "https://bombardier.com/sites/default/files/2025-05/Global-6500-brochure-May2025.pdf"
+  },
+  "gear": {
+    "title": "Landing gear",
+    "honesty": "we-have-a-record",
+    "label": "ON RECORD",
+    "body": "A nose wheel and two main wheels, so the model sits on the ground. Wheel positions are not from a published station chart.",
+    "source": "Bombardier Global 6500 brochure, May 2025",
+    "href": "https://bombardier.com/sites/default/files/2025-05/Global-6500-brochure-May2025.pdf"
+  },
+  "suite": {
+    "title": "Aft bedroom",
+    "honesty": "not-proven",
+    "label": "NOT PROVEN",
+    "body": "Sales jets often put a private room at the back. The brochure I used does not publish that floor plan. The block shows the idea, not a measured room."
+  },
+  "lav": {
+    "title": "Aft lavatory",
+    "honesty": "we-have-a-record",
+    "label": "ON RECORD",
+    "body": "A public walkaround of a Global 6500 says there are two lavatories, one of them in the back, both with vacuum toilets. The room size in this model is not measured.",
+    "source": "Global 6500 walkaround, public video",
+    "href": "https://www.youtube.com/watch?v=FMpVnVf4M8I"
+  },
+  "wardrobe": {
+    "title": "Wardrobe",
+    "honesty": "not-proven",
+    "label": "NOT PROVEN",
+    "body": "The working notes put a closet on the left of the aft lavatory. The walkaround does not measure that closet. Treat the block as a placeholder."
+  },
+  "bulkhead": {
+    "title": "Cabin wall",
+    "honesty": "not-proven",
+    "label": "NOT PROVEN",
+    "body": "Walls either side of the aft lavatory, so the rooms read. Spacing is relative. Not a station drawing."
+  },
+  "bags": {
+    "title": "Baggage",
+    "honesty": "not-proven",
+    "label": "NOT PROVEN",
+    "body": "Baggage sits behind the aft lavatory on a stock cabin. The brochure says cabin length does not include baggage. The exact bay, and whether you can walk into it in flight, is not in the sources opened here. It is not a drone bay."
+  },
+  "tank": {
+    "title": "Waste tank",
+    "honesty": "we-have-a-record",
+    "label": "ON RECORD",
+    "body": "The same walkaround says both toilets dump into a vacuum tank in the back. Moving that tank would move the service door with it. This model does not delete the tank.",
+    "source": "Global 6500 walkaround, public video",
+    "href": "https://www.youtube.com/watch?v=FMpVnVf4M8I"
+  },
+  "vacuum": {
+    "title": "Vacuum pump",
+    "honesty": "we-have-a-record",
+    "label": "ON RECORD",
+    "body": "The walkaround describes a compressor that pulls the tank down so the toilets flush, then vents outside at altitude. The little block is next to the tank. It is not a repair procedure.",
+    "source": "Global 6500 walkaround, public video",
+    "href": "https://www.youtube.com/watch?v=FMpVnVf4M8I"
+  },
+  "panel": {
+    "title": "Waste door",
+    "honesty": "not-proven",
+    "label": "NOT PROVEN",
+    "body": "The walkaround confirms the tank and the pump. It does not say which side the service door is on. This model puts it on the lower right because the working notes do. Check the maintenance book before treating that side as fact. A missing door does not name a program."
+  },
+  "mast": {
+    "title": "Drain pipes",
+    "honesty": "we-have-a-record",
+    "label": "ON RECORD",
+    "body": "The walkaround points out a forward drain and an aft drain. Used water and an overfull drinking-water tank leave through them. Do not cover a live drain with a new fairing. Exact stations are not published here.",
+    "source": "Global 6500 walkaround, public video",
+    "href": "https://www.youtube.com/watch?v=FMpVnVf4M8I"
+  },
+  "apu": {
+    "title": "Tail power unit",
+    "honesty": "not-proven",
+    "label": "NOT PROVEN",
+    "body": "Honeywell’s public list names the RE220 on the Global 5000, 5500, 6000, Express, and XRS. It does not name the 6500. The working notes call the 6500 unit RE220[GX]. Until the 6500 book is opened, the exact unit is not proven. In this model it sits in the tailcone. It is not the toilet.",
+    "source": "Honeywell, seven facts about the RE220",
+    "href": "https://aerospace.honeywell.com/us/en/about-us/blogs/7-fun-facts-about-re220-apu"
+  },
+  "canoe": {
+    "title": "Belly fairing, if fitted",
+    "honesty": "not-proven",
+    "label": "NOT PROVEN",
+    "body": "An optional cover under the belly. It can keep the waste door, move it, or delete it. No single drawing is on record here. The shape is not a payload. It stays off until Optional is turned on."
+  }
+}
