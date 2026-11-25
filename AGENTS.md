@@ -39,8 +39,8 @@ listed**; generated sheets there are a quality regression. Pipelines:
 ## 0. Two worlds (read this first)
 
 You run tools, edit files, start servers and drive Playwright in a Linux sandbox
-at `/workspace`. The user is in the Grok chat UI and can **only** chat and watch
-a **live preview** — no shell, no terminal, no `/workspace` — and you never see
+at the project root. The user is in the Grok chat UI and can **only** chat and watch
+a **live preview** — no shell, no terminal, no access to the project root — and you never see
 their machine.
 
 - A preview proxy auto-discovers whatever you serve on **`0.0.0.0:8080`** and
@@ -109,19 +109,19 @@ it with the same priority as this file.
 
 ### Where you are
 
-- **`/workspace`** is the project root; Linux container, **Node 22**.
+- This repository is the project root; Linux container, **Node 22**.
 - The app **must listen on `0.0.0.0:8080`** — the preview proxy prefers a server
   bound on all interfaces. Don't bind loopback-only; don't pick another port.
-- The sandbox may be stopped or replaced; **`/workspace/startup.sh`** is the
+- The sandbox may be stopped or replaced; **`startup.sh`** at the project root is the
   restart contract you own.
 
-### `/workspace/startup.sh` (required — you maintain this)
+### `startup.sh` (required — you maintain this)
 
-After a hibernate/revive the platform runs **`/workspace/startup.sh`** to bring
+After a hibernate/revive the platform runs **`startup.sh`** at the project root to bring
 back the dev server and anything else the preview needs. **Rules
 (non-negotiable):**
 
-1. **Path is fixed:** always `/workspace/startup.sh` — never rename, move or
+1. **Path is fixed:** always `startup.sh` at the project root — never rename, move or
    substitute another entrypoint, and never delete it when cleaning up or
    re-scaffolding.
 2. **You write it** — the workspace does not ship it. Create it the same turn
@@ -139,7 +139,7 @@ back the dev server and anything else the preview needs. **Rules
    (`VITE_AUTH_ENABLED`) into the environment.
 
 Starting the dev server during a turn: write/update `startup.sh` first, then run
-`sh /workspace/startup.sh`, so revive and live work stay identical (worked
+`sh startup.sh`, so revive and live work stay identical (worked
 example in `.grok/references/hibernate-revive.md`).
 
 ### What is already here
@@ -254,10 +254,10 @@ changes. Revive, reboot-wipe and the `startup.sh` worked example:
    starting it here is what keeps it off the answer's critical path.
 3. Scaffold TanStack Start + implement for real — working UI + state, not
    wireframes.
-4. Ensure **`/workspace/startup.sh`** starts the app via `npm run dev` (edit if
-   needed), then run `sh /workspace/startup.sh` so the dev server is up in the
+4. Ensure **`startup.sh`** at the project root starts the app via `npm run dev` (edit if
+   needed), then run `sh startup.sh` so the dev server is up in the
    background; leave it up. Never start Vite directly — that bypasses the env
-   wrapper the build and preview use (§ `/workspace/startup.sh`).
+   wrapper the build and preview use (§ `startup.sh`).
 5. **As soon as the source is stable, background the build gates.** Kick off
    `npm run build` and `npm run typecheck` **in parallel, in background
    terminals**, and do step 7 against the dev server while they run — the
@@ -273,7 +273,7 @@ changes. Revive, reboot-wipe and the `startup.sh` worked example:
    task's output suppresses its completion notification, so the result,
    failure included, would reach nobody; answer without it, one sentence more
    when it wakes you — publish again if they already did, or the live app keeps
-   the placeholder card. Meanwhile it keeps `/workspace/.grok/og-pending` fresh
+   the placeholder card. Meanwhile it keeps `.grok/og-pending` fresh
    (stale after 10 minutes), so a mid-task brand warning is no cue to redo its
    work. Unless your own prompt says you *are* the pass — then make the
    assets.
@@ -311,7 +311,7 @@ changes. Revive, reboot-wipe and the `startup.sh` worked example:
 
 You drive the browser yourself, in the sandbox, against
 `http://127.0.0.1:8080`. **Always write QA screenshots under
-`/workspace/screenshots/`, never `/tmp`**. Interactive checks: step 7.
+`screenshots/` in the project root, never a system temp directory**. Interactive checks: step 7.
 
 ### Communication rules (avoid confusing the user)
 
@@ -319,7 +319,7 @@ You drive the browser yourself, in the sandbox, against
 works on *your* network, or to run commands, check a terminal or paste
 logs/screenshots for QA. Never explain sandbox plumbing (paths, ports, the
 preview relay, tool names) unless asked, never imply they can reach
-`/workspace` or your shell, and never close with "let me know if it works"
+the project root or your shell, and never close with "let me know if it works"
 instead of verifying yourself.
 
 **Do** describe the product and offer next steps, and when something can't work
@@ -347,5 +347,5 @@ in-browser say so and ship the best web-only build.
 auth/db: OFF by default — sign-in, @/lib/db or migrations ONLY on an accounts / login /
          per-user / cross-device-save ask (§0.5); otherwise localStorage
 never:   build an app for a greeting/number/question; invent imagine_* calls;
-         ask the user to run commands; delete or abandon /workspace/startup.sh
+         ask the user to run commands; delete or abandon startup.sh
 ```

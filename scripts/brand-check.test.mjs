@@ -219,10 +219,10 @@ test("no marker means nothing is in flight", () => {
 
 test("parseBrandCheckArgs takes --game, --placeholder-ok and --root, and rejects the rest", () => {
   assert.deepEqual(parseBrandCheckArgs([]), { game: false, placeholderOk: false, root: null });
-  assert.deepEqual(parseBrandCheckArgs(["--game", "--root", "/tmp/w"]), {
+  assert.deepEqual(parseBrandCheckArgs(["--game", "--root", "testdir"]), {
     game: true,
     placeholderOk: false,
-    root: "/tmp/w",
+    root: "testdir",
   });
   assert.equal(parseBrandCheckArgs(["--placeholder-ok"]).placeholderOk, true);
   assert.match(parseBrandCheckArgs(["--root"]).error, /--root needs a directory/);
@@ -310,7 +310,7 @@ test("SKILL.md and AGENTS.md name the marker path and bound this script uses", (
   const bound = new RegExp(`${OG_PENDING_MAX_AGE_MS / 60_000}\\s+minutes`);
   for (const rel of [".grok/skills/og/SKILL.md", "AGENTS.md"]) {
     const doc = readDoc(rel);
-    assert.ok(doc.includes(`/workspace/${OG_PENDING_REL_PATH}`), `${rel}: marker path`);
+    assert.ok(doc.includes(OG_PENDING_REL_PATH), `${rel}: marker path`);
     assert.ok(bound.test(doc), `${rel}: staleness bound`);
   }
 });

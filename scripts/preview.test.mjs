@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import {
   looksLikePreviewProcess,
@@ -104,7 +106,7 @@ test("looksLikePreviewProcess spares the sibling scripts and re-used pids", () =
     "node",
     "/opt/app-template/scripts/preview-thumbnail.mjs",
     "http://127.0.0.1:8080/",
-    "/tmp/preview-thumbnail.png",
+    join(tmpdir(), "preview-thumbnail.png"),
   );
   assert.equal(looksLikePreviewProcess(thumbnail), false);
   assert.equal(looksLikePreviewProcess(cmdline("node", "scripts/preview.mjs", "stop")), false);

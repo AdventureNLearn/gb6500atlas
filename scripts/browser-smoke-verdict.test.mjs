@@ -13,6 +13,7 @@ import {
   normalizedBodyTextHash,
   parseSmokeArgs,
 } from "./browser-smoke-verdict.mjs";
+import { repoRoot } from "./repo-paths.mjs";
 
 const TEMPLATE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -279,7 +280,7 @@ test("baselineComparison fails closed on malformed or wrong-shape baselines", ()
 test("parseSmokeArgs defaults", () => {
   assert.deepEqual(parseSmokeArgs([], {}), {
     url: "http://127.0.0.1:8080/",
-    outPng: "/workspace/screenshots/app-builder-preview.png",
+    outPng: join(repoRoot(), "screenshots", "app-builder-preview.png"),
     baseline: "",
   });
 });
@@ -287,13 +288,13 @@ test("parseSmokeArgs defaults", () => {
 test("parseSmokeArgs consumes --baseline without shifting positionals", () => {
   assert.deepEqual(
     parseSmokeArgs(
-      ["http://127.0.0.1:8081/", "--baseline", "/workspace/a.json", "/workspace/b.png"],
+      ["http://127.0.0.1:8081/", "--baseline", "screenshots/a.json", "screenshots/b.png"],
       {},
     ),
     {
       url: "http://127.0.0.1:8081/",
-      outPng: "/workspace/b.png",
-      baseline: "/workspace/a.json",
+      outPng: "screenshots/b.png",
+      baseline: "screenshots/a.json",
     },
   );
 });
@@ -305,7 +306,7 @@ test("parseSmokeArgs rejects a trailing --baseline flag", () => {
 });
 
 test("parseSmokeArgs supports the --baseline= form", () => {
-  assert.equal(parseSmokeArgs(["--baseline=/workspace/a.json"], {}).baseline, "/workspace/a.json");
+  assert.equal(parseSmokeArgs(["--baseline=screenshots/a.json"], {}).baseline, "screenshots/a.json");
   assert.deepEqual(parseSmokeArgs(["--baseline="], {}), {
     error: "--baseline requires a path to a prior verdict JSON",
   });
@@ -314,7 +315,7 @@ test("parseSmokeArgs supports the --baseline= form", () => {
 test("parseSmokeArgs rejects unknown flags instead of treating them as positionals", () => {
   assert.deepEqual(parseSmokeArgs(["--nope"], {}), { error: "unknown flag: --nope" });
   assert.deepEqual(
-    parseSmokeArgs(["http://127.0.0.1:8080/", "--Baseline", "/workspace/a.json"], {}),
+    parseSmokeArgs(["http://127.0.0.1:8080/", "--Baseline", "screenshots/a.json"], {}),
     {
       error: "unknown flag: --Baseline",
     },
@@ -322,26 +323,26 @@ test("parseSmokeArgs rejects unknown flags instead of treating them as positiona
 });
 
 test("parseSmokeArgs env fallback and flag precedence", () => {
-  const env = { BROWSER_SMOKE_BASELINE: "/workspace/env.json" };
-  assert.equal(parseSmokeArgs([], env).baseline, "/workspace/env.json");
+  const env = { BROWSER_SMOKE_BASELINE: "screenshots/env.json" };
+  assert.equal(parseSmokeArgs([], env).baseline, "screenshots/env.json");
   assert.equal(
-    parseSmokeArgs(["--baseline", "/workspace/flag.json"], env).baseline,
-    "/workspace/flag.json",
+    parseSmokeArgs(["--baseline", "screenshots/flag.json"], env).baseline,
+    "screenshots/flag.json",
   );
 });
 
 test("derivedPaths handles .png, .PNG, and extensionless inputs", () => {
-  assert.deepEqual(derivedPaths("/workspace/shot.png"), {
-    mobilePng: "/workspace/shot-mobile.png",
-    verdictJson: "/workspace/shot.json",
+  assert.deepEqual(derivedPaths("/repo/shot.png"), {
+    mobilePng: "/repo/shot-mobile.png",
+    verdictJson: "/repo/shot.json",
   });
-  assert.deepEqual(derivedPaths("/workspace/shot.PNG"), {
-    mobilePng: "/workspace/shot-mobile.png",
-    verdictJson: "/workspace/shot.json",
+  assert.deepEqual(derivedPaths("/repo/shot.PNG"), {
+    mobilePng: "/repo/shot-mobile.png",
+    verdictJson: "/repo/shot.json",
   });
-  assert.deepEqual(derivedPaths("/workspace/shot"), {
-    mobilePng: "/workspace/shot-mobile.png",
-    verdictJson: "/workspace/shot.json",
+  assert.deepEqual(derivedPaths("/repo/shot"), {
+    mobilePng: "/repo/shot-mobile.png",
+    verdictJson: "/repo/shot.json",
   });
 });
 
@@ -377,10 +378,11 @@ test("browser-smoke wires the guard and verdict helpers", () => {
   assert.match(src, /from "\.\/browser-smoke-verdict\.mjs"/);
   assert.match(src, /const args = parseSmokeArgs\(process\.argv\.slice\(2\), process\.env\)/);
   assert.match(src, /const url = checkedUrl\(args\.url\)/);
-  assert.match(src, /const outPng = checkedOutputPath\(args\.outPng, \["\/workspace"\]\)/);
-  assert.match(src, /const mobilePng = checkedOutputPath\(derived\.mobilePng, \["\/workspace"\]\)/);
-  assert.match(src, /const outJson = checkedOutputPath\(derived\.verdictJson, \["\/workspace"\]/);
-  assert.match(src, /checkedOutputPath\(realpathSync\(args\.baseline\), \["\/workspace"\]/);
+  assert.match(src, /const root = repoRoot\(\)/);
+  assert.match(src, /const outPng = checkedOutputPath\(args\.outPng, \[root\]\)/);
+  assert.match(src, /const mobilePng = checkedOutputPath\(derived\.mobilePng, \[root\]\)/);
+  assert.match(src, /const outJson = checkedOutputPath\(derived\.verdictJson, \[root\]/);
+  assert.match(src, /checkedOutputPath\(realpathSync\(args\.baseline\), \[root\]/);
   assert.match(src, /baselinePath === outJson/);
   assert.match(src, /normalizedBodyTextHash\(/);
   assert.match(src, /bodyTextPrefix\(/);
